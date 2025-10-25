@@ -1,0 +1,36 @@
+# === Core Python Standard Enhancements ===
+pandas
+PyYAML
+python-dotenv
+requests
+
+# === Pydantic Models ===
+pydantic
+
+# === LLM + LangChain Ecosystem ===
+langgraph
+langsmith
+langchain-core
+langchain-groq
+langchain_google_genai
+
+# === PDF and Markdown Generation ===
+markdown
+weasyprint
+
+# === Web Frontend Interface ===
+gradio
+
+# === Utilities ===
+typing-extensions
+
+# === Optional (depending on deployment environment) ===
+cairosvg
+tinycss2
+cssselect2
+
+# === Logging / Debugging Tools ===
+rich
+
+# === OS Specific (optional) ===
+psutil

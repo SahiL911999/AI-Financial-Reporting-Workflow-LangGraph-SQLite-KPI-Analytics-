@@ -1,0 +1,140 @@
+kpis:
+  # ---------------- Procurement KPIs ----------------
+  po_cycle_time:
+    name: "PO Cycle Time"
+    description: "Days from requisition to PO issue"
+    target: 5
+    threshold_warning: 7
+    threshold_critical: 10
+    unit: "days"
+    direction: "lower_is_better"
+    category: "efficiency"
+    business_impact: "Measures procurement process efficiency and responsiveness"
+    
+  on_time_delivery:
+    name: "On-Time Delivery Rate"
+    description: "Percentage of orders delivered on or before the expected date"
+    target: 95
+    threshold_warning: 90
+    threshold_critical: 80
+    unit: "percentage"
+    direction: "higher_is_better"
+    category: "performance"
+    business_impact: "Indicates supplier reliability and supply chain effectiveness"
+    
+  emergency_order_rate:
+    name: "Emergency Order Rate"
+    description: "Percentage of emergency orders in total POs"
+    target: 5
+    threshold_warning: 10
+    threshold_critical: 15
+    unit: "percentage"
+    direction: "lower_is_better"
+    category: "planning"
+    business_impact: "Reflects planning effectiveness and demand forecasting accuracy"
+    
+  po_amendment_rate:
+    name: "PO Amendment Rate"
+    description: "Percentage of purchase orders requiring amendments"
+    target: 10
+    threshold_warning: 20
+    threshold_critical: 30
+    unit: "percentage"
+    direction: "lower_is_better"
+    category: "quality"
+    business_impact: "Indicates process accuracy and specification clarity"
+    
+  supplier_defect_rate:
+    name: "Supplier Defect Rate"
+    description: "Percentage of line items with defects"
+    target: 2
+    threshold_warning: 5
+    threshold_critical: 10
+    unit: "percentage"
+    direction: "lower_is_better"
+    category: "quality"
+    business_impact: "Measures supplier quality and incoming inspection effectiveness"
+
+  # ---------------- Financial KPIs ----------------
+  current_ratio:
+    name: "Current Ratio"
+    description: "Ratio of current assets to current liabilities"
+    formula: "current_assets / total_liabilities"
+    target: 1.5
+    threshold_warning: 1.2
+    threshold_critical: 1.0
+    unit: "ratio"
+    direction: "higher_is_better"
+    category: "financial_health"
+    business_impact: "Indicates short-term liquidity and the company’s ability to meet obligations"
+
+  debt_to_equity:
+    name: "Debt-to-Equity Ratio"
+    description: "Ratio of total liabilities to shareholder equity"
+    formula: "total_liabilities / shareholder_equity"
+    target: 1.0
+    threshold_warning: 1.5
+    threshold_critical: 2.0
+    unit: "ratio"
+    direction: "lower_is_better"
+    category: "financial_health"
+    business_impact: "Shows financial leverage and capital structure risk"
+
+  net_profit_margin:
+    name: "Net Profit Margin"
+    description: "Percentage of net profit relative to revenue"
+    formula: "net_profit / revenue * 100"
+    target: 15
+    threshold_warning: 10
+    threshold_critical: 5
+    unit: "percentage"
+    direction: "higher_is_better"
+    category: "profitability"
+    business_impact: "Indicates overall profitability and cost control efficiency"
+
+  return_on_assets:
+    name: "Return on Assets (ROA)"
+    description: "Net profit generated per dollar of assets"
+    formula: "net_profit / total_assets * 100"
+    target: 8
+    threshold_warning: 5
+    threshold_critical: 3
+    unit: "percentage"
+    direction: "higher_is_better"
+    category: "profitability"
+    business_impact: "Measures efficiency in using assets to generate earnings"
+
+  revenue_growth:
+    name: "Revenue Growth Rate"
+    description: "Year-over-year percentage increase in revenue"
+    formula: "(revenue_current_year - revenue_last_year) / revenue_last_year * 100"
+    target: 10
+    threshold_warning: 5
+    threshold_critical: 0
+    unit: "percentage"
+    direction: "higher_is_better"
+    category: "growth"
+    business_impact: "Tracks business expansion and market performance"
+
+kpi_categories:
+  efficiency:
+    description: "Metrics measuring process speed and resource utilization"
+    priority: "high"
+  performance:
+    description: "Metrics measuring delivery and execution quality"
+    priority: "critical"
+  planning:
+    description: "Metrics measuring forecasting and planning effectiveness"
+    priority: "medium"
+  quality:
+    description: "Metrics measuring accuracy and defect rates"
+    priority: "high"
+  financial_health:
+    description: "Metrics assessing solvency, liquidity, and leverage"
+    priority: "critical"
+  profitability:
+    description: "Metrics measuring how effectively a company generates profit"
+    priority: "high"
+  growth:
+    description: "Metrics measuring revenue or business expansion trends"
+    priority: "medium"

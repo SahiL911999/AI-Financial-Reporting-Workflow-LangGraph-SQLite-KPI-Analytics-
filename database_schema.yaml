@@ -1,0 +1,171 @@
+database:
+  path: enhanced_purchase_orders.db
+  type: sqlite
+  tables:
+
+    purchase_orders:
+      primary_key: po_number
+      description: "Main purchase order records with header information"
+      fields:
+        po_number:
+          type: TEXT
+          description: "Unique purchase order identifier"
+        vendor_name:
+          type: TEXT
+          description: "Name of the supplier/vendor"
+        buyer_name:
+          type: TEXT
+          description: "Name of the buyer/purchaser"
+        requisition_date:
+          type: TEXT
+          description: "Date when the purchase was requested"
+        order_date:
+          type: TEXT
+          description: "Date when the purchase order was issued"
+        expected_delivery_date:
+          type: TEXT
+          description: "Expected date of delivery"
+        actual_delivery_date:
+          type: TEXT
+          description: "Actual date of delivery (NULL if not delivered)"
+        status:
+          type: TEXT
+          description: "Current status of the purchase order"
+        currency:
+          type: TEXT
+          description: "Currency code for the purchase order"
+        payment_terms:
+          type: TEXT
+          description: "Payment terms for the purchase order"
+        is_emergency:
+          type: INTEGER
+          description: "Boolean flag indicating if this is an emergency order (1=True, 0=False)"
+        has_amendment:
+          type: INTEGER
+          description: "Boolean flag indicating if the PO has been amended (1=True, 0=False)"
+        total_amount:
+          type: REAL
+          description: "Total monetary value of the purchase order"
+
+    line_items:
+      primary_key: id
+      foreign_key: po_number
+      description: "Individual line items within purchase orders"
+      fields:
+        po_number:
+          type: TEXT
+          description: "Reference to the parent purchase order"
+        line_number:
+          type: INTEGER
+          description: "Line item sequence number within the PO"
+        sku:
+          type: TEXT
+          description: "Stock keeping unit identifier"
+        description:
+          type: TEXT
+          description: "Description of the item being purchased"
+        quantity_ordered:
+          type: INTEGER
+          description: "Quantity of items ordered"
+        quantity_received:
+          type: INTEGER
+          description: "Quantity of items actually received"
+        unit_price:
+          type: REAL
+          description: "Price per unit of the item"
+        line_total:
+          type: REAL
+          description: "Total value for this line item"
+        has_defects:
+          type: INTEGER
+          description: "Boolean flag indicating if items have defects (1=True, 0=False)"
+        defect_quantity:
+          type: INTEGER
+          description: "Number of defective items in this line"
+
+    companies:
+      primary_key: company_id
+      description: "List of companies for which financial data is tracked"
+      fields:
+        company_id:
+          type: TEXT
+          description: "Unique company identifier"
+        company_name:
+          type: TEXT
+          description: "Official company name"
+        industry:
+          type: TEXT
+          description: "Industry sector"
+        location:
+          type: TEXT
+          description: "Country or region"
+
+    balance_sheets:
+      primary_key: id
+      foreign_key: company_id
+      description: "Yearly balance sheet data for each company"
+      fields:
+        company_id:
+          type: TEXT
+          description: "Reference to the company"
+        year:
+          type: INTEGER
+          description: "Fiscal year"
+        current_assets:
+          type: REAL
+          description: "Current assets value"
+        total_assets:
+          type: REAL
+          description: "Total assets value"
+        total_liabilities:
+          type: REAL
+          description: "Total liabilities value"
+        shareholder_equity:
+          type: REAL
+          description: "Equity or net worth of the company"
+
+    income_statements:
+      primary_key: id
+      foreign_key: company_id
+      description: "Annual income statement per company"
+      fields:
+        company_id:
+          type: TEXT
+          description: "Reference to the company"
+        year:
+          type: INTEGER
+          description: "Fiscal year"
+        revenue:
+          type: REAL
+          description: "Total revenue"
+        gross_profit:
+          type: REAL
+          description: "Gross profit"
+        net_profit:
+          type: REAL
+          description: "Net profit"
+        operating_expenses:
+          type: REAL
+          description: "Operating expenses"
+
+relationships:
+  - from_table: line_items
+    from_field: po_number
+    to_table: purchase_orders
+    to_field: po_number
+    relationship_type: many_to_one
+    description: "Each line item belongs to one purchase order"
+
+  - from_table: balance_sheets
+    from_field: company_id
+    to_table: companies
+    to_field: company_id
+    relationship_type: many_to_one
+    description: "Each balance sheet belongs to one company"
+
+  - from_table: income_statements
+    from_field: company_id
+    to_table: companies
+    to_field: company_id
+    relationship_type: many_to_one
+    description: "Each income statement belongs to one company"
